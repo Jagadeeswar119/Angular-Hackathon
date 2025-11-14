@@ -15,20 +15,78 @@
       <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
       <div class="error" *ngIf="submitted && form.controls.email.invalid">Valid email required.</div>
     </div>
-    <div>
+    <div class="input-field" [ngClass]="{'field-valid': isControlValid('password'), 'field-invalid': isControlInvalid('password')}">
       <label for="password">Password</label>
-      <input id="password" type="password" formControlName="password" placeholder="••••••••" />
-      <div class="error" *ngIf="submitted && form.controls.password.errors?.['weakPassword']">
-        Password must be 8+ chars and include upper, lower, and a number.
+      <div class="input-with-toggle">
+        <input
+          id="password"
+          [type]="passwordVisible ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="••••••••"
+          [attr.aria-invalid]="isControlInvalid('password')"
+        />
+        <button
+          type="button"
+          class="toggle-visibility"
+          (click)="toggleVisibility('password')"
+          [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              [attr.d]="passwordVisible
+                ? 'M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'
+                : 'M2 4.27 3.28 3 21 20.72 19.73 22l-2.14-2.14A13.25 13.25 0 0 1 12 22C5 22 1 15 1 15a22.36 22.36 0 0 1 5.2-5.91L2 4.27z'"
+            ></path>
+          </svg>
+        </button>
       </div>
-      <p class="helper">Use a strong password (8+ chars, upper/lower/number)</p>
+      <div class="password-feedback" *ngIf="shouldShowPasswordFeedback()" aria-live="polite">
+        <ng-container *ngIf="passwordControl.errors?.['required']; else passwordCriteria">
+          <p class="error">Password is required.</p>
+        </ng-container>
+        <ng-template #passwordCriteria>
+          <ng-container *ngIf="unmetPasswordMessages.length; else passwordSuccess">
+            <p class="error" *ngFor="let message of unmetPasswordMessages">{{ message }}</p>
+          </ng-container>
+          <ng-template #passwordSuccess>
+            <p class="success">Strong password looks good.</p>
+          </ng-template>
+        </ng-template>
+      </div>
     </div>
-    <div>
+    <div class="input-field" [ngClass]="{'field-valid': isControlValid('confirm'), 'field-invalid': isControlInvalid('confirm')}">
       <label for="confirm">Confirm password</label>
-      <input id="confirm" type="password" formControlName="confirm" placeholder="Repeat password" />
-      <div class="error" *ngIf="submitted && form.controls.confirm.errors?.['mismatch']">
-        Passwords do not match.
+      <div class="input-with-toggle">
+        <input
+          id="confirm"
+          [type]="confirmVisible ? 'text' : 'password'"
+          formControlName="confirm"
+          placeholder="Repeat password"
+          [attr.aria-invalid]="isControlInvalid('confirm')"
+        />
+        <button
+          type="button"
+          class="toggle-visibility"
+          (click)="toggleVisibility('confirm')"
+          [attr.aria-label]="confirmVisible ? 'Hide confirm password' : 'Show confirm password'"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              [attr.d]="confirmVisible
+                ? 'M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'
+                : 'M2 4.27 3.28 3 21 20.72 19.73 22l-2.14-2.14A13.25 13.25 0 0 1 12 22C5 22 1 15 1 15a22.36 22.36 0 0 1 5.2-5.91L2 4.27z'"
+            ></path>
+          </svg>
+        </button>
       </div>
+      <ng-container *ngIf="shouldShowConfirmFeedback()">
+        <div class="error" *ngIf="confirmControl.errors?.['required']">
+          Confirm password is required.
+        </div>
+        <div class="error" *ngIf="!confirmControl.errors?.['required'] && confirmControl.errors?.['mismatch']">
+          Passwords do not match.
+        </div>
+      </ng-container>
     </div>
     <button type="submit" [disabled]="form.invalid">Create account</button>
   </form>
