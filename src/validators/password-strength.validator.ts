@@ -1,5 +1,5 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
- 
+
 export function passwordStrength(control: AbstractControl): ValidationErrors | null {
   const value = control.value as string;
   if (!value) return null;
@@ -8,6 +8,12 @@ export function passwordStrength(control: AbstractControl): ValidationErrors | n
   const hasLower = /[a-z]/.test(value);
   const hasNumber = /\d/.test(value);
   const ok = hasMin && hasUpper && hasLower && hasNumber;
-  return ok ? null : { weakPassword: true };
+  return ok ? null : {
+    weakPassword: {
+      hasMin,
+      hasUpper,
+      hasLower,
+      hasNumber
+    }
+  };
 }
- 

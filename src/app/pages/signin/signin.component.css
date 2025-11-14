@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-with-toggle {
+  position: relative;
+}
+
+.input-with-toggle input {
+  padding-right: 44px;
+}
+
+.toggle-visibility {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: auto;
+  height: auto;
+  padding: 4px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #cbd5e1;
+  box-shadow: none;
+}
+
+.toggle-visibility svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.toggle-visibility:hover {
+  color: #f8fafc;
+}
+
+.toggle-visibility:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, .6);
+  outline-offset: 2px;
+}
+
+.input-field.field-invalid input {
+  border-color: rgba(239, 68, 68, .7);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, .2);
+}
+
+.input-field.field-valid input {
+  border-color: rgba(34, 197, 94, .8);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .2);
+}
+
+.password-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.password-feedback .success {
+  color: #34d399;
+  font-size: .85rem;
+}
+
+.input-field .error {
+  margin: 0;
+}
